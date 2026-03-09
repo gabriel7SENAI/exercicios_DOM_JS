@@ -1,0 +1,16 @@
+section {
+  background-color: blueviolet;
+  color: white;
+  border: 3px solid #000000;
+  padding: 20px;
+  margin: 20px 0;
+}
+
+button{
+    background-color: white;
+    color: blueviolet;
+}
+
+input{
+    width: 120px;
+}

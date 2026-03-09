@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="pt">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Exercícios JavaScript DOM</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+
+  <body>
+    <h1>Exercícios JavaScript DOM</h1>
+
+    <section>
+      <h2>Exercício 1 — Mensagem</h2>
+      <button onclick="mostrarMensagem()">Clique aqui</button>
+      <p id="mensagem"></p>
+    </section>
+
+    <br /><br />
+
+    <section>
+      <h2>Exercício 2 — Mostrar Nome</h2>
+      <input type="text" id="nome" placeholder="Digite seu nome" />
+      <button onclick="mostrarNome()">Mostrar Nome</button>
+      <p id="mostrarNome"></p>
+    </section>
+
+    <br /><br />
+
+    <section>
+      <h2>Exercício 3 — Soma</h2>
+
+      <input type="number" id="num1-somar" placeholder="1° Num" />
+      <input type="number" id="num2-somar" placeholder="2° Num" />
+
+      <button onclick="somar()">+</button>
+
+      <h3>Resultado: <span id="resultado-somar">?</span></h3>
+    </section>
+
+    <br /><br />
+
+    <section>
+      <h2>Exercício 4 — Contador de Cliques</h2>
+
+      <button onclick="contarCliques()">Clique aqui</button>
+      <h3>Cliques: <span id="cliques">0</span></h3>
+    </section>
+
+    <br /><br />
+
+    <section>
+      <h2>Exercício 5 — Alterar Cor do Texto</h2>
+
+      <h3 id="texto">Texto</h3>
+
+      <button onclick="vermelho()">Vermelho</button>
+      <button onclick="azul()">Azul</button>
+    </section>
+
+    <br /><br />
+
+    <section>
+      <h2>Exercício 6 — Multiplicação</h2>
+
+      <input type="number" id="num1-mult" placeholder="1° Num" />
+      <input type="number" id="num2-mult" placeholder="2° Num" />
+
+      <button onclick="multiplicar()">x</button>
+
+      <h3>Resultado: <span id="resultado-mult">?</span></h3>
+    </section>
+
+    <br /><br />
+
+    <section>
+      <h2>Exercício 7 — Mostrar Idade</h2>
+
+      <input type="number" id="idade" placeholder="Digite sua idade" />
+      <button onclick="mostrarIdade()">Mostrar Idade</button>
+
+      <p id="mostrarIdade"></p>
+    </section>
+
+    <br /><br />
+
+    <section>
+      <h2>Exercício 8 — Alterar Texto</h2>
+
+      <p id="textoOriginal">Texto original</p>
+      <button onclick="alterarTexto()">Alterar texto</button>
+    </section>
+
+    <br /><br />
+
+    <section>
+      <h2>Exercício 9 — Mostrar / Esconder</h2>
+
+      <p id="textoVisivel">Texto</p>
+      <button onclick="mostrarEsconder()">Mostrar/Esconder</button>
+    </section>
+
+    <br /><br />
+
+    <section>
+      <h2>Exercício 10 — Calculadora</h2>
+
+      <input type="number" id="num1" placeholder="1° número" />
+      <input type="number" id="num2" placeholder="2° número" />
+
+      <br /><br />
+
+      <button onclick="somarCalc()">+</button>
+      <button onclick="sub()">-</button>
+      <button onclick="mult()">x</button>
+      <button onclick="dividir()">:</button>
+
+      <h3>Resultado: <span id="resultado">?</span></h3>
+    </section>
+
+    <script>
+      function mostrarMensagem() {
+        document.getElementById("mensagem").textContent = "Olá, seja bem-vindo";
+      }
+
+      function mostrarNome() {
+        let nome = document.getElementById("nome").value;
+        document.getElementById("mostrarNome").textContent = `Olá, ${nome}`;
+      }
+
+      function somar() {
+        let n1 = Number(document.getElementById("num1-somar").value);
+        let n2 = Number(document.getElementById("num2-somar").value);
+
+        document.getElementById("resultado-somar").textContent = n1 + n2;
+      }
+
+      let contador = 0;
+
+      function contarCliques() {
+        contador++;
+        document.getElementById("cliques").textContent = contador;
+      }
+
+      function vermelho() {
+        document.getElementById("texto").style.color = "red";
+      }
+
+      function azul() {
+        document.getElementById("texto").style.color = "blue";
+      }
+
+      function multiplicar() {
+        let n1 = Number(document.getElementById("num1-mult").value);
+        let n2 = Number(document.getElementById("num2-mult").value);
+
+        document.getElementById("resultado-mult").textContent = n1 * n2;
+      }
+
+      function mostrarIdade() {
+        let idade = Number(document.getElementById("idade").value);
+
+        document.getElementById(
+          "mostrarIdade"
+        ).textContent = `Sua idade é: ${idade} anos`;
+      }
+
+      function alterarTexto() {
+        document.getElementById("textoOriginal").textContent =
+          "Texto alterado com JavaScript.";
+      }
+
+      function mostrarEsconder() {
+        let texto = document.getElementById("textoVisivel");
+
+        if (texto.style.display === "none") {
+          texto.style.display = "block";
+        } else {
+          texto.style.display = "none";
+        }
+      }
+
+      function pegarValores() {
+        let n1 = Number(document.getElementById("num1").value);
+        let n2 = Number(document.getElementById("num2").value);
+
+        return { n1, n2 };
+      }
+
+      function somarCalc() {
+        let { n1, n2 } = pegarValores();
+        let soma = n1 + n2;
+
+        mostrarResultado(soma);
+      }
+
+      function sub() {
+        let { n1, n2 } = pegarValores();
+        let sub = n1 - n2;
+
+        mostrarResultado(sub);
+      }
+
+      function mult() {
+        let { n1, n2 } = pegarValores();
+        let mult = n1 * n2;
+
+        mostrarResultado(mult);
+      }
+
+      function dividir() {
+        let { n1, n2 } = pegarValores();
+        let dividir = n1 / n2;
+
+        mostrarResultado(dividir);
+      }
+
+      function mostrarResultado(valor) {
+        document.getElementById("resultado").textContent = valor;
+      }
+    </script>
+  </body>
+</html>
